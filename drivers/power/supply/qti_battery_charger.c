@@ -1216,13 +1216,8 @@ static void battery_chg_update_usb_type_work(struct work_struct *work)
 		usb_psy_desc.type = POWER_SUPPLY_TYPE_USB_PD;
 		break;
 	default:
-		/*
-		 * No adapter type (nothing attached, or detection not done):
-		 * report USB as the Qualcomm driver does. With Unknown, healthd
-		 * does not take this supply as a charger when it scans for them
-		 * at start, and Android never reports the charger afterwards.
-		 */
-		usb_psy_desc.type = POWER_SUPPLY_TYPE_USB;
+		//usb_psy_desc.type = POWER_SUPPLY_TYPE_USB;
+		usb_psy_desc.type = POWER_SUPPLY_TYPE_UNKNOWN;
 		break;
 	}
 }
